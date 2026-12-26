@@ -243,7 +243,7 @@
   <section id="searchSection">
     <h2>Find pallets</h2>
     <div class="search-row">
-      <input id="q" type="search" placeholder="PGID, Pallet ID, LWH ID, material, bin class, receipt, Bill-To" aria-label="Search">
+      <input id="q" type="search" autocomplete="off" data-1p-ignore data-lpignore="true" placeholder="PGID, Pallet ID, LWH ID, material, bin class, receipt, Bill-To" aria-label="Search">
       <select id="loc" aria-label="Location"><option value="ALL">All locations</option></select>
       <button id="searchBtn" class="primary" type="button">Search</button>
       <button id="clearBtn" class="secondary" type="button">Clear</button>
@@ -674,6 +674,12 @@
     }
   }
 
+  // Browsers skip read-only boxes when filling saved sign-in names, so an empty search box stays read-only until it is used.
+  (function (q) {
+    var lock = function () { if (!q.value) q.readOnly = true; }, unlock = function () { q.readOnly = false; };
+    lock();
+    q.addEventListener('pointerdown', unlock); q.addEventListener('focus', unlock); q.addEventListener('blur', lock);
+  })($('q'));
   $('searchBtn').addEventListener('click', function () { runSearch(1); });
   $('q').addEventListener('keydown', function (e) { if (e.key === 'Enter') runSearch(1); });
   $('loc').addEventListener('change', function () { runSearch(1); });
